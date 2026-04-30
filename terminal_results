@@ -1,0 +1,90 @@
+(base) leninfonseca@Lenins-Mac-mini TransformerNLP % python3 main.py
+
+--- BERT ---
+TensorFlow and JAX classes are deprecated and will be removed in Transformers v5. We recommend migrating to PyTorch classes or pinning your version of Transformers.
+All PyTorch model weights were used when initializing TFBertForSequenceClassification.
+
+Some weights or buffers of the TF 2.0 model TFBertForSequenceClassification were not initialized from the PyTorch model and are newly initialized: ['classifier.weight', 'classifier.bias']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+README.md: 7.81kB [00:00, 13.1MB/s]
+plain_text/train-00000-of-00001.parquet: 100%|███████████████████████████████████████████████████████████████████████████████████████████████████� 20.5M/20.5M [00:02<00:00, 10.2MB/s]
+plain_text/unsupervised-00000-of-00001.p(…): 100%|███████████████████████████████████████████████████████████████████████████████████████████████████████| 42.0M/42.0M [00:04<00:00, 10.5MB/s]
+Generating train split: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 25000/25000 [00:00<00:00, 138340.22 examples/s]
+Generating test split: 100%|███████████████████████████████████████████████�████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 25000/25000 [00:02<00:00, 10460.58 examples/s]
+Map: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 50000/50000 [00:04<00:00, 10442.37 examples/s]
+/Users/leninfonseca/miniconda3/lib/python3.13/site-packages/datasets/arrow_dataset.py:418: FutureWarning: The output of `to_tf_dataset` will change when a passing single element list==================] - 8214s 5s/step - loss: 0.3012 - accuracy: 0.8641
+Epoch 2/3
+1563/1563 [==============================] - 8188s 5s/step - loss: 0.1464 - accuracy: 0.9476
+Epoch 3/3
+1563/1563 [==============================] - 8071s 5s/step - loss: 0.0578 - accuracy: 0.9836
+1563/1563 [==============================] - 2610s 2s/step
+
+BERT results:
+              precision    recall  f1-score   support
+
+    negative       0.93      0.92      0.92     12500
+    positive       0.92      0.93      0.92     12500
+
+    accuracy                           0.92     25000
+   macro avg       0.92      0.92      0.92     25000
+weighted avg       0.92      0.92      0.92     25000
+
+accuracy:   0.9242
+f1:         0.9242
+parameters: 109.5M
+train time: 407.9 min
+/Users/leninfonseca/miniconda3/lib/python3.13/site-packages/transformers/generation/tf_utils.py:465: UserWarning: `seed_generator` is deprecated and will be removed in a future version.
+  warnings.warn("`seed_generator` is deprecated and will be removed in a future version.", UserWarning)
+WARNING:tensorflow:Model's `__init__()` arguments contain non-serializable objects. Please implement a `get_config()` method in the subclassed Model for proper saving and loading. Defaulting to empty config.
+WARNING:tensorflow:Model's `__init__()` arguments contain non-serializable objects. Please implement a `get_config()` method in the subclassed Model for proper saving and loading. Defaulting to empty config.
+saved bert_imdb.weights.h5
+
+--- DistilBERT ---
+tokenizer_config.json: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 48.0/48.0 [00:00<00:00, 162kB/s]
+vocab.txt: 232kB [00:00, 4.08MB/s]
+tokenizer.json: 466kB [00:00, 11.5MB/s]
+config.json: █████████████████████████████████████████████████████████████████████████████| 268M/268M [00:22<00:00, 12.2MB/s]
+Some weights of the PyTorch model were not used when initializing the TF 2.0 model TFDistilBertForSequenceClassification: ['vocab_projector.bias', 'vocab_transform.weight', 'vocab_transform.bias', 'vocab_layer_norm.weight', 'vocab_layer_norm.bias']
+- This IS expected if you are initializing TFDistilBertForSequenceClassification from a PyTorch model trained on another task or with another architecture (e.g. initializing a TFBertForSequenceClassification model from a BertForPreTraining model).
+- This IS NOT expected if you are initializing TFDistilBertForSequenceClassification from a PyTorch model that you expect to be exactly identical (e.g. initializing a TFBertForSequenceClassification model from a BertForSequenceClassification model).
+Some weissifier.weight', 'pre_classifier.bias', 'classifier.weight', 'classifier.bias']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Map: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 25000/25000 [00:02<00:00, 10936.42 examples/s]
+Map: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████tructure rather than dict, pass a single string.
+Old behaviour: columns=['a'], labels=['labels'] -> (tf.Tensor, tf.Tensor)
+             : columns='a', labels='labels' -> (tf.Tensor, tf.Tensor)
+New behaviour: columns=['a'],labels=['labels'] -> ({'a': tf.Tensor}, {'labels': tf.Tensor})
+             : columns='a', labels='labels' -> (tf.Tensor, tf.Tensor)
+  warnings.warn(
+Epoch 1/3
+1563/1563 [==============================] - 3882s 2s/step - loss: 0.3154 - accuracy: 0.8611
+Epoch 2/3
+1563/1563 [==============================] - 3907s 2s/step - loss: 0.1655 - accuracy: 0.9382
+Epoch 3/3
+1563/1563 [==============================] - 3928s 3s/step - loss: 0.0791 - accuracy: 0.9751
+1563/1563 [==============================] - 1325s 848ms/step
+
+DistilBERT results:
+              precision    recall  f1-score   support
+
+    negative       0.93      0.90      0.91     12500
+    positive       0.90      0.93      0.92     12500
+
+    accuracy                           0.91     25000
+   macro avg       0.91      0.91      0.91     25000
+weighted avg       0.91      0.91      0.91     25000
+
+accuracy:   0.9140
+f1:         0.9140
+parameters: 67.0M
+train time: 195.3 min
+/Users/leninfonseca/miniconda3/lib/python3.13/site-packages/transformers/generation/tf_utils.py:465: UserWarning: `seed_generator` is deprecated and will be removed in a future version.
+  warnings.warn("`seed_generator` is deprecated and will be removed in a future version.", UserWarning)
+WARNING:tensorflow:Model's `__init__()` arguments contain non-serializable objects. Please implement a `get_config()` method in the subclassed Model for proper saving and loading. Defaulting to empty config.
+WARNING:tensorflow:Model's `__init__()` arguments contain non-serializable objects. Please implement a `get_config()` method in the subclassed Model for proper saving and loading. Defaulting to empty config.
+saved distilbert_imdb.weights.h5
+
+--- comparison ---
+BERT         acc=0.9242  f1=0.9242  params=109.5M  time=407.9min
+DistilBERT   acc=0.9140  f1=0.9140  params=67.0M  time=195.3min
+(base) leninfonseca@Lenins-Mac-mini TransformerNLP %
