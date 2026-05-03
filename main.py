@@ -3,11 +3,9 @@ from data import get_datasets
 from train import train
 from evaluate import evaluate, count_params
 
-
 results = {}
-
 for name, loader_fn in [("BERT", load_bert), ("DistilBERT", load_distilbert)]:
-    print(f"\n--- {name} ---")
+    print(f"\n--{name} --")
     model, tokenizer = loader_fn()
     train_ds, test_ds = get_datasets(tokenizer, batch_size=16, max_len=256)
 
@@ -18,7 +16,7 @@ for name, loader_fn in [("BERT", load_bert), ("DistilBERT", load_distilbert)]:
     results[name] = {
         "accuracy": acc,
         "f1": f1,
-        "train_time_sec": train_time,
+        "train_time_sec":train_time,
         "params_M": params,
     }
 
@@ -27,7 +25,7 @@ for name, loader_fn in [("BERT", load_bert), ("DistilBERT", load_distilbert)]:
     print(f"accuracy:   {acc:.4f}")
     print(f"f1:         {f1:.4f}")
     print(f"parameters: {params:.1f}M")
-    print(f"train time: {train_time / 60:.1f} min")
+    print(f"train time: {train_time / 60:.1f} min" )
 
     model.save_weights(f"{name.lower()}_imdb.weights.h5")
     print(f"saved {name.lower()}_imdb.weights.h5")
